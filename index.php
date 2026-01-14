@@ -1,5 +1,5 @@
 <?php
-// ====================================== 123
+// ====================================== 123 123123
 // Fehleranzeige (DEV)
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
