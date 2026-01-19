@@ -1,5 +1,7 @@
 # Readme File
 
+> ## ![Projekt Logins](https://send.bitwarden.com/#0sol_osHmkGnJrPXARShXA/AzFCC4rVoXqEqjQUEqBt1A)
+
 > ## ![Datenbank Design](https://dbdiagram.io/d/Geizkragen-695e708939fa3db27b5c7599)
 > ![user](assets/images/DB_Design_user.png)
 > ![products](assets/images/DB_Design_products.png)
@@ -75,14 +77,6 @@ Table productAttributes {
 
 Ref: "productAttributes"."productID" < "products"."productID"
 Ref: "productAttributes"."attributeID" < "attributes"."attributeID"
-
-
-
-
-
-
-
-
 
 
 
