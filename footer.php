@@ -5,7 +5,7 @@
     <br>
 
     <p>
-        Geizkragen 123 123 ist ein unabhängiges Preis- und Produktvergleichs-Portal, <br>
+        Geizkragen 123 123 123 ist ein unabhängiges Preis- und Produktvergleichs-Portal, <br>
         das mittels detaillierter Filter und vielfältiger Features <br>
         eine optimale Hilfestellung bei der Kaufentscheidung bietet. <br>
     </p>
