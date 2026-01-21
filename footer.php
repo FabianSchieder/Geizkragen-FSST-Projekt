@@ -11,7 +11,7 @@
     </p>
 
     <p>
-        <h1> Kontaktdaten: </h1>
+        <h3> Kontaktdaten: </h3>
         <br>
         <a href="pauleisenbock08@gmail.com"> Eisenbock Paul</a>
         <a href="fabianschieder@gmail.com"> Fabian Schieder</a>
