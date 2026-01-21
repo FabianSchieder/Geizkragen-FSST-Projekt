@@ -10,7 +10,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
             <a href="index.php">Wunschliste</a>
         </li>
         <li class="<?= $currentPage === 'produkte.php' ? 'active' : '' ?>">
-            <a href="produkte.php">Wahrenkorb</a>
+            <a href="produkte.php">Warenkorb</a>
         </li>
         <li class="<?= $currentPage === 'kontakt.php' ? 'active' : '' ?>">
             <a href="kontakt.php">Account</a>
