@@ -1,7 +1,7 @@
 <?php include 'header.php'; ?>
 
 <?php
-$servername = "127.0.0.1";
+$servername = "localhost";
 $port = 13306;
 $username = "FSST";
 $password = "L9wUNZZ9Qkbt";
