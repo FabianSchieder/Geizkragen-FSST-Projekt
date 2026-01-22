@@ -67,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <header class="auth__header">
 
                 <h2 class="auth__title">Login</h2>
+                <p class="auth__subtitle">Melde dich an, um deine Wunschliste zu verwalten und Deals schneller zu speichern.</p>
             </header>
 
             <?php if ($loginError): ?>
