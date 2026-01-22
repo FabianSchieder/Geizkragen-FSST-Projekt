@@ -14,6 +14,9 @@ if (!$conn)
 {
     die("Datenbankfehler"); // kein Echo/Debug im Produktivcode
 }
+else {
+    echo "erfolgreich";
+}
 ?>
 
 
