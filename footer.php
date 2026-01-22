@@ -1,10 +1,5 @@
 <footer class="footer">
 
-    <img src="Website/assets/images/logo.png"
-         alt="Geizkragen Logo"
-         width="40"
-         height="40">
-
     <p>
         Fabians Geizkragen ist ein unabhängiges Preis- und Produktvergleichs-Portal,<br>
         das mittels detaillierter Filter und vielfältiger Features<br>
