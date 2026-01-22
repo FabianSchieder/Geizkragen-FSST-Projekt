@@ -18,7 +18,7 @@
 <!--==================== HEADER ====================-->
 <header class="header" id="header">
     <nav class="nav container">
-        <img src="/assets/images/logo.png" alt="Geizhals" width="40" height="40">
+        <img src="/assets/images/logo.png" alt="Geizhals" width="70" height="70">
 
         <div class="nav__menu" id="nav-menu">
             <ul class="nav__list">
@@ -27,7 +27,7 @@
                 </li>
 
                 <li class="nav__item">
-                    <a href="#" class="nav__link">About Us</a>
+                    <a href="footer.php" class="nav__link">Test</a>
                 </li>
 
                 <li class="nav__item">
