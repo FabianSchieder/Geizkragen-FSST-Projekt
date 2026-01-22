@@ -30,7 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Basic Validierung
     if ($uname === '' || $pw === '') {
         $loginError = "Bitte Username und Passwort eingeben.";
-    } else {
+    }
+    else {
         // Login ist SELECT, nicht INSERT
         $stmt = mysqli_prepare($conn, "SELECT id, pw FROM user WHERE un = ?");
         mysqli_stmt_bind_param($stmt, "s", $uname);
