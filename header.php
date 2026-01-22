@@ -18,7 +18,7 @@
 <!--==================== HEADER ====================-->
 <header class="header" id="header">
     <nav class="nav container">
-        <a href="#" class="nav__logo">Logo</a>
+        <img src="assets/images/logo.png" alt="Geizhals">
 
         <div class="nav__menu" id="nav-menu">
             <ul class="nav__list">
