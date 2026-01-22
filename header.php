@@ -28,7 +28,7 @@
                     </li>
 
                     <li class="nav__item">
-                        <a href="wunschliste.php" class="nav__link">Wunschliste</a>
+                        <a href="login.php" class="nav__link">Konto</a>
                     </li>
                 </ul>
 
