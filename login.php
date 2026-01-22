@@ -8,7 +8,7 @@ $password = "L9wUNZZ9Qkbt";
 $db = "FSST";
 
 // Verbindung aufbauen
-$conn = mysqli_connect($servername, $username, $password);
+$conn = mysqli_connect($servername, $username, $password, $db, $port);
 
 if (!$conn)
 {
