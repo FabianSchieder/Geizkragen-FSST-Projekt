@@ -5,7 +5,7 @@
     <br>
 
     <p>
-        Fabian Geizkragen ist ein unabhängiges Preis- und Produktvergleichs-Portal, <br>
+        Fabians Geizkragen ist ein unabhängiges Preis- und Produktvergleichs-Portal, <br>
         das mittels detaillierter Filter und vielfältiger Features <br>
         eine optimale Hilfestellung bei der Kaufentscheidung bietet. <br>
     </p>
