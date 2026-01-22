@@ -8,7 +8,7 @@ error_reporting(E_ALL); ?>
 
 <?php
 $servername = "localhost";
-$port = 13306;
+$port = 3306;
 $username = "FSST";
 $password = "L9wUNZZ9Qkbt";
 $db = "FSST";
@@ -19,12 +19,12 @@ $conn = mysqli_connect($servername, $username, $password, $db);
 if (!$conn)
 {
     die("Datenbankfehler"); // kein Echo/Debug im Produktivcode
-    echo "Fehler";
-}
-else {
-    echo "erfolgreich";
+    echo "Datenbank Feler";
 }
 ?>
+
+
+
 
 
 <?php include 'footer.php'; ?>
