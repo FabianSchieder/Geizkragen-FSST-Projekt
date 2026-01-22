@@ -1,9 +1,9 @@
 .home-nav {
-    min-height: 56px;
+    min-height: 16px;
     width: 100%;
     display: flex;
     align-items: center;
-    background-color: #000961; /* helleres Lapis-/Hellblau */
+    background-color: #2d3b50; /* helleres Lapis-/Hellblau */
 }
 
 /* Inner zentriert */

@@ -24,15 +24,17 @@
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
                     <li class="nav__item">
-                        <a href="home.php" class="nav__link">Home</a>
-                    </li>
+                        <!-- button in bearbeitung -->
+                        <!--<a href="home.php" class="nav__link">Home</a> -->
+                        <p>Home</p>
+                   </li>
 
-                    <li class="nav__item">
-                        <a href="wunschliste.php" class="nav__link">Wunschliste</a>
-                    </li>
-                </ul>
+                   <li class="nav__item">
+                       <a href="wunschliste.php" class="nav__link">Wunschliste</a>
+                   </li>
+               </ul>
 
-                <!-- Close button -->
+               <!-- Close button -->
                 <div class="nav__close" id="nav-close">
                     <i class="ri-close-line"></i>
                 </div>
