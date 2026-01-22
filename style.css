@@ -295,7 +295,7 @@ body {
    NAV
    ========================================================== */
 .nav {
-    height: 20px;
+    height: 5px;
     display: flex;
     align-items: center;
     justify-content: space-between;
