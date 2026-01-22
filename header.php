@@ -12,7 +12,7 @@
 
     <title>Geizkragen</title>
 </head>
-<body>
+
 <!--==================== HEADER ====================-->
 <header class="header" id="header">
     <nav class="nav" aria-label="Hauptnavigation">
