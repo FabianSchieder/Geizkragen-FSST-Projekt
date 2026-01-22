@@ -1,6 +1,6 @@
 <footer class="footer">
 
-    <img src="assets/images/logo.png"
+    <img src="Website/assets/images/logo.png"
          alt="Geizkragen Logo"
          width="40"
          height="40">
