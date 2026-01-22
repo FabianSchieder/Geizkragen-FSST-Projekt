@@ -58,29 +58,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <?php include 'header.php'; ?>
 
-<!DOCTYPE html>
-<html>
-<body>
+<!-- Hinweis: header.php öffnet bereits <!DOCTYPE html>, <html>, <head> und <body>. -->
 <link rel="stylesheet" href="assets/css/login.css">
-<h2>Geizhals Login</h2>
 
-<?php if ($loginError): ?>
-    <p><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
-<?php endif; ?>
+<main class="auth" role="main">
+    <section class="auth__grid" aria-label="Login Bereich">
+        <div class="auth__card">
+            <header class="auth__header">
 
-<form action="login.php" method="POST">
-    <label for="uname">Username:</label>
-    <input type="text" id="uname" name="uname"><br>
-    <label for="pw">Password:</label>
-    <input type="password" id="pw" name="pw"><br><br>
-    <input type="submit" value="Login">
-</form>
+                <h2 class="auth__title">Login</h2>
+            </header>
 
-<p><a href="register.html">Register</a></p>
-</body>
-</html>
+            <?php if ($loginError): ?>
+                <p class="auth__alert" role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
+            <?php endif; ?>
+
+            <form class="auth__form" action="login.php" method="POST" autocomplete="on">
+                <div class="auth__field">
+                    <label for="uname">Username</label>
+                    <input type="text" id="uname" name="uname" inputmode="text" autocomplete="username" required>
+                </div>
+
+                <div class="auth__field">
+                    <label for="pw">Passwort</label>
+                    <input type="password" id="pw" name="pw" autocomplete="current-password" required>
+                </div>
+
+                <div class="auth__actions">
+                    <input class="auth__submit" type="submit" value="Einloggen">
+                </div>
+            </form>
+
+            <div class="auth__links">
+                <p class="auth__muted">Neu hier? <a href="other/login.html">Account erstellen</a></p>
+                <p class="auth__muted"><a href="index.php">Zurück zur Startseite</a></p>
+            </div>
+        </div>
+
+    </section>
+</main>
 
 <?php
 mysqli_close($conn);
 include 'footer.php';
 ?>
+
+<!-- footer.php schließt </body> und </html> -->
