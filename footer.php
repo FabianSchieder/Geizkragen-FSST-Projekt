@@ -1,6 +1,7 @@
 <footer>
     <br><br><br><br><br>
     <img src="", alt="Bild konnte nicht geladen werden">
+    <link rel="stylesheet" href="style.css">
 
     <br>
 
