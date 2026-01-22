@@ -60,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html>
 <body>
+<link rel="stylesheet" href="assets/css/login.css">
 <h2>Geizhals Login</h2>
 
 <?php if ($loginError): ?>
