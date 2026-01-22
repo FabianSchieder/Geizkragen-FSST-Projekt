@@ -14,6 +14,7 @@
     <p>
         <br>
         <h3> Kontaktdaten: </h3>
+        <img src="/assets/images/logo.png" alt="Geizhals" width="20" height="20">
         <br>
         <a href="pauleisenbock08@gmail.com"> Eisenbock Paul</a>
         <a href="fabianschieder@gmail.com"> Fabian Schieder</a>
