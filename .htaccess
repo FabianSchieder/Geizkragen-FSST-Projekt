@@ -1,4 +1,4 @@
-AuthType Basic
+# AuthType Basic
 AuthName "Geschützter Bereich"
 AuthUserFile /FSST/Website/.htpasswd
 Require valid-user
