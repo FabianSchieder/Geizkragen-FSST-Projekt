@@ -2,6 +2,11 @@
 
 > ## ![Projekt Logins](https://send.bitwarden.com/#0sol_osHmkGnJrPXARShXA/AzFCC4rVoXqEqjQUEqBt1A)
 
+> ## Wichtige Befehle
+> - systemctl reload apache2 
+> - ssh -N -L 3306:127.0.0.1:3306 fsst@fabianschieder.com
+
+
 > ## ![Datenbank Design](https://dbdiagram.io/d/Geizkragen-695e708939fa3db27b5c7599)
 > ![user](assets/images/DB_Design_user.png)
 > ![products](assets/images/DB_Design_products.png)
