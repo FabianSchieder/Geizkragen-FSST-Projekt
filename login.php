@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_close($stmt);
                 mysqli_close($conn);
 
-                header("Location: index.php");
+                header("Location: account.php");
                 exit;
             }
 
@@ -90,7 +90,6 @@ include 'header.php';
         <div class="auth__card">
             <header class="auth__header">
                 <h2 class="auth__title">Login</h2>
-                <p class="auth__subtitle">Melde dich an, um deine Wunschliste zu verwalten und Deals schneller zu speichern.</p>
             </header>
 
             <?php if ($loginInfo): ?>
@@ -119,7 +118,6 @@ include 'header.php';
 
             <div class="auth__links">
                 <p class="auth__muted">Neu hier? <a href="register.php">Account erstellen</a></p>
-                <p class="auth__muted"><a href="index.php">Zurück zur Startseite</a></p>
             </div>
         </div>
     </section>

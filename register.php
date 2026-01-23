@@ -118,7 +118,6 @@ include 'header.php';
         <div class="auth__card">
             <header class="auth__header">
                 <h2 class="auth__title">Registrierung</h2>
-                <p class="auth__subtitle">Erstelle einen Account, um deine Wunschliste zu verwalten und Deals schneller zu speichern.</p>
             </header>
 
             <?php if ($errors): ?>
@@ -134,7 +133,7 @@ include 'header.php';
             <form class="auth__form" action="register.php" method="POST" autocomplete="on">
                 <div class="auth__field">
                     <label for="email">E-Mail</label>
-                    <input type="email" id="email" name="email" autocomplete="email" required value="<?php echo htmlspecialchars($values['email'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" id="email" name="email" autocomplete="email" required value="<?php echo htmlspecialchars($values['email'], ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
                 <div class="auth__field">
@@ -159,7 +158,6 @@ include 'header.php';
 
             <div class="auth__links">
                 <p class="auth__muted">Schon registriert? <a href="login.php">Einloggen</a></p>
-                <p class="auth__muted"><a href="index.php">Zurück zur Startseite</a></p>
             </div>
         </div>
     </section>
