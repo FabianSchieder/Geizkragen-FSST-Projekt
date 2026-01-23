@@ -22,6 +22,11 @@ if (!$conn) {
 
 // 2) POST-Verarbeitung VOR jeglicher Ausgabe
 $loginError = null;
+$loginInfo = null;
+
+if (isset($_GET['registered']) && $_GET['registered'] === '1') {
+    $loginInfo = 'Registrierung erfolgreich. Du kannst dich jetzt einloggen.';
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $uname = trim(isset($_POST['uname']) ? $_POST['uname'] : '');
@@ -33,8 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         // Login ist SELECT, mit Prepared Statement (sicher) und ?-Platzhalter
         $stmt = mysqli_prepare(
-                $conn,
-                "SELECT displayName, passwordHash FROM users WHERE displayName = ? LIMIT 1"
+            $conn,
+            "SELECT userID, displayName, passwordHash FROM users WHERE displayName = ? LIMIT 1"
         );
 
         if (!$stmt) {
@@ -51,17 +56,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Optional: Rehash, falls Algorithmus/Cost geändert wurde
                 if (password_needs_rehash($user['passwordHash'], PASSWORD_DEFAULT)) {
                     $newHash = password_hash($pw, PASSWORD_DEFAULT);
-                    $upd = mysqli_prepare($conn, "UPDATE user SET passwordHash = ? WHERE id = ?");
+                    $upd = mysqli_prepare($conn, "UPDATE users SET passwordHash = ? WHERE userID = ?");
                     if ($upd) {
-                        $id = (int)$user['id'];
-                        mysqli_stmt_bind_param($upd, "si", $newHash, $id);
+                        $userID = (int)$user['userID'];
+                        mysqli_stmt_bind_param($upd, "si", $newHash, $userID);
                         mysqli_stmt_execute($upd);
                         mysqli_stmt_close($upd);
                     }
                 }
 
-                $_SESSION['user_id']     = (int)$user['id'];
-                $_SESSION['username']    = $user['un'];
+                $_SESSION['user_id']     = (int)$user['userID'];
                 $_SESSION['displayName'] = $user['displayName'];
 
                 mysqli_stmt_close($stmt);
@@ -89,6 +93,10 @@ include 'header.php';
                 <p class="auth__subtitle">Melde dich an, um deine Wunschliste zu verwalten und Deals schneller zu speichern.</p>
             </header>
 
+            <?php if ($loginInfo): ?>
+                <p class="auth__alert" role="status"><?php echo htmlspecialchars($loginInfo, ENT_QUOTES, 'UTF-8'); ?></p>
+            <?php endif; ?>
+
             <?php if ($loginError): ?>
                 <p class="auth__alert" role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
@@ -110,7 +118,7 @@ include 'header.php';
             </form>
 
             <div class="auth__links">
-                <p class="auth__muted">Neu hier? <a href="other/login.html">Account erstellen</a></p>
+                <p class="auth__muted">Neu hier? <a href="register.php">Account erstellen</a></p>
                 <p class="auth__muted"><a href="index.php">Zurück zur Startseite</a></p>
             </div>
         </div>
