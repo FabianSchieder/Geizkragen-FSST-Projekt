@@ -12,23 +12,23 @@
             <ul class="home-nav__list">
 
                 <li class="home-nav__item">
-                    <button type="button">Click Me!</button>
+                    <button type="categorybutton">Kategorie 0</button>
                 </li>
 
                 <li class="home-nav__item">
-                    <p>Computer</p>
+                    <button type="categorybutton">Kategorie 1</button>
                 </li>
 
                 <li class="home-nav__item">
-                    <p>Smartphones</p>
+                    <button type="categorybutton">Kategorie 2</button>
                 </li>
 
                 <li class="home-nav__item">
-                    <p>Kopfhörer</p>
+                    <button type="categorybutton">Kategorie 3</button>
                 </li>
 
                 <li class="home-nav__item">
-                    <p>Laptop</p>
+                    <button type="categorybutton">Kategorie 4</button>
                 </li>
             </ul>
         </div>
