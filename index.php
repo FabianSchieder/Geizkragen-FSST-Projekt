@@ -5,5 +5,6 @@ error_reporting(E_ALL);
 
 <?php include 'header.php'; ?>
 
+<?php include 'catbar.php'; ?>
 
 <?php include 'footer.php'; ?>
