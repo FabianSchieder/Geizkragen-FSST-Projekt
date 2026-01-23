@@ -24,9 +24,7 @@
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
                     <li class="nav__item">
-                        <!-- button in bearbeitung -->
-                        <!--<a href="home.php" class="nav__link">Home</a> -->
-                        <p>Home</p>
+                        <a href="index.php" class="nav__link">Home</a> -->
                    </li>
 
                    <li class="nav__item">
