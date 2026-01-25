@@ -28,12 +28,16 @@ if (!isset($_FILES['uploadFile']) || !is_array($_FILES['uploadFile']))
 
 $file = $_FILES['uploadFile'];
 
-$fileError = isset($file['error']) ? (int)$file['error'] : UPLOAD_ERR_NO_FILE;
-if ($fileError !== UPLOAD_ERR_OK)
-{
-    header('Location: account.php?upload=err');
+$fileError = $file['error'];
+
+if ($fileError !== UPLOAD_ERR_OK) {
+    echo "UPLOAD ERROR CODE: " . $fileError . "<br>";
+    echo "UPLOAD MAX FILESIZE: " . ini_get('upload_max_filesize') . "<br>";
+    echo "POST MAX SIZE: " . ini_get('post_max_size') . "<br>";
+    var_dump($_FILES);
     exit();
 }
+
 
 // Basic Validierung
 $tmp = isset($file['tmp_name']) ? (string)$file['tmp_name'] : '';
