@@ -106,10 +106,10 @@ if (!is_writable($targetDir))
     exit();
 }
 
-// Fallback-kompatibler Name (auch ohne random_bytes)
-$rand = uniqid('', true);
-$rand = str_replace('.', '', $rand);
-$filename = 'user_' . $userId . '_' . $rand . '.' . $ext;
+// Dateiname: user_<ID>_<Datum>.<ext>
+// Format ist dateisystem-sicher (keine Doppelpunkte) und eindeutig genug.
+$timestamp = gmdate('Ymd-His');
+$filename = 'user_' . $userId . '_' . $timestamp . '.' . $ext;
 $targetPath = rtrim($targetDir, "\\/") . DIRECTORY_SEPARATOR . $filename;
 
 if (!move_uploaded_file($tmp, $targetPath))
