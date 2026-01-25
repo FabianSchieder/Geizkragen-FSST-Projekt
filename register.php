@@ -15,68 +15,103 @@ $password = "L9wUNZZ9Qkbt";
 $db = "FSST";
 
 $conn = mysqli_connect($servername, $username, $password, $db, $port);
-if (!$conn) {
+if (!$conn)
+{
     http_response_code(500);
     die("Datenbankfehler");
 }
 
 $errors = [];
 $values = [
-    'email' => '',
-    'displayName' => ''
+        'email' => '',
+        'displayName' => ''
 ];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = trim((string)(isset($_POST['email']) ? $_POST['email'] : ''));
-    $displayName = trim((string)(isset($_POST['displayName']) ? $_POST['displayName'] : ''));
-    $pw = (string)(isset($_POST['pw']) ? $_POST['pw'] : '');
-    $pw2 = (string)(isset($_POST['pw2']) ? $_POST['pw2'] : '');
+if ($_SERVER['REQUEST_METHOD'] === 'POST')
+{
+    $email = '';
+    if (isset($_POST['email']))
+    {
+        $email = trim((string)$_POST['email']);
+    }
+
+    $displayName = '';
+    if (isset($_POST['displayName']))
+    {
+        $displayName = trim((string)$_POST['displayName']);
+    }
+
+    $pw = '';
+    if (isset($_POST['pw']))
+    {
+        $pw = (string)$_POST['pw'];
+    }
+
+    $pw2 = '';
+    if (isset($_POST['pw2']))
+    {
+        $pw2 = (string)$_POST['pw2'];
+    }
 
     $values['email'] = $email;
     $values['displayName'] = $displayName;
 
     // Validierung
-    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL))
+    {
         $errors[] = 'Bitte eine gültige E-Mail-Adresse eingeben.';
     }
 
-    if ($displayName === '' || mb_strlen($displayName) < 3 || mb_strlen($displayName) > 50) {
+    if ($displayName === '' || mb_strlen($displayName) < 3 || mb_strlen($displayName) > 50)
+    {
         $errors[] = 'Bitte einen Benutzernamen mit 3–50 Zeichen eingeben.';
     }
 
-    if ($pw === '' || mb_strlen($pw) < 8) {
+    if ($pw === '' || mb_strlen($pw) < 8)
+    {
         $errors[] = 'Bitte ein Passwort mit mindestens 8 Zeichen wählen.';
     }
 
-    if ($pw !== $pw2) {
+    if ($pw !== $pw2)
+    {
         $errors[] = 'Die Passwörter stimmen nicht überein.';
     }
 
     // Duplicate-Checks
-    if (!$errors) {
+    if (!$errors)
+    {
         $stmt = mysqli_prepare($conn, 'SELECT userID FROM users WHERE email = ? LIMIT 1');
-        if (!$stmt) {
+        if (!$stmt)
+        {
             $errors[] = 'Datenbankfehler.';
-        } else {
+        }
+        else
+        {
             mysqli_stmt_bind_param($stmt, 's', $email);
             mysqli_stmt_execute($stmt);
             $result = mysqli_stmt_get_result($stmt);
-            if ($result && mysqli_fetch_assoc($result)) {
+            if ($result && mysqli_fetch_assoc($result))
+            {
                 $errors[] = 'Diese E-Mail ist bereits registriert.';
             }
             mysqli_stmt_close($stmt);
         }
     }
 
-    if (!$errors) {
+    if (!$errors)
+    {
         $stmt = mysqli_prepare($conn, 'SELECT userID FROM users WHERE displayName = ? LIMIT 1');
-        if (!$stmt) {
+        if (!$stmt)
+        {
             $errors[] = 'Datenbankfehler.';
-        } else {
+        }
+        else
+        {
             mysqli_stmt_bind_param($stmt, 's', $displayName);
             mysqli_stmt_execute($stmt);
             $result = mysqli_stmt_get_result($stmt);
-            if ($result && mysqli_fetch_assoc($result)) {
+            if ($result && mysqli_fetch_assoc($result))
+            {
                 $errors[] = 'Dieser Benutzername ist bereits vergeben.';
             }
             mysqli_stmt_close($stmt);
@@ -84,21 +119,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Insert
-    if (!$errors) {
+    if (!$errors)
+    {
         $hash = password_hash($pw, PASSWORD_DEFAULT);
         $stmt = mysqli_prepare(
-            $conn,
-            'INSERT INTO users (email, passwordHash, displayName, isActive, createdAt) VALUES (?, ?, ?, 1, NOW())'
+                $conn,
+                'INSERT INTO users (email, passwordHash, displayName, isActive, createdAt) VALUES (?, ?, ?, 1, NOW())'
         );
 
-        if (!$stmt) {
+        if (!$stmt)
+        {
             $errors[] = 'Datenbankfehler.';
-        } else {
+        }
+        else
+        {
             mysqli_stmt_bind_param($stmt, 'sss', $email, $hash, $displayName);
             $ok = mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
 
-            if ($ok) {
+            if ($ok)
+            {
                 mysqli_close($conn);
                 header('Location: login.php?registered=1');
                 exit;
@@ -133,12 +173,15 @@ include 'header.php';
             <form class="auth__form" action="register.php" method="POST" autocomplete="on">
                 <div class="auth__field">
                     <label for="email">E-Mail</label>
-                    <input type="text" id="email" name="email" autocomplete="email" required value="<?php echo htmlspecialchars($values['email'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" id="email" name="email" autocomplete="email" required
+                           value="<?php echo htmlspecialchars($values['email'], ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
                 <div class="auth__field">
                     <label for="displayName">Username</label>
-                    <input type="text" id="displayName" name="displayName" inputmode="text" autocomplete="username" required value="<?php echo htmlspecialchars($values['displayName'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="text" id="displayName" name="displayName" inputmode="text" autocomplete="username"
+                           required
+                           value="<?php echo htmlspecialchars($values['displayName'], ENT_QUOTES, 'UTF-8'); ?>">
                 </div>
 
                 <div class="auth__field">
