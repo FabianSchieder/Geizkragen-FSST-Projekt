@@ -65,23 +65,23 @@ include 'header.php';
     <link rel="stylesheet" href="assets/css/login.css">
 
     <main class="auth" role="main">
-        <section class="auth__grid" aria-label="Account Bereich">
-            <div class="auth__card">
-                <header class="auth__header">
-                    <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>"
-                         alt="Profilbild"
-                         width="475">
-                </header>
-            </div>
+        <section class="auth__grid auth__card__side" aria-label="Account Bereich">
+                    <div class="auth__card auth__card__side__picture">
+                    <header class="auth__header">
+                        <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>"
+                             alt="Profilbild"
+                             width="120">
+                    </header>
+                </div>
 
-            <div class="auth__card">
-                <header class="auth__header">
-                    <p class="auth__title">
-                        Username: <?php echo htmlspecialchars($user['displayName'], ENT_QUOTES, 'UTF-8'); ?></p> <br>
-                    <p class="auth__title">UserID: <?php echo (int)$user['userID']; ?></p> <br>
-                    <p class="auth__title">Email: <?php echo htmlspecialchars($user['email']); ?></p> <br>
-                </header>
-            </div>
+                <div class="auth__card">
+                    <header class="auth__header">
+                        <p class="auth__title">
+                            Username: <?php echo htmlspecialchars($user['displayName'], ENT_QUOTES, 'UTF-8'); ?></p> <br>
+                        <p class="auth__title">UserID: <?php echo (int)$user['userID']; ?></p> <br>
+                        <p class="auth__title">Email: <?php echo htmlspecialchars($user['email']); ?></p> <br>
+                    </header>
+                </div>
         </section>
     </main>
 
