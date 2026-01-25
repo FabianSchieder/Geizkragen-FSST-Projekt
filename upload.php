@@ -51,7 +51,6 @@ if ($tmp === '' || !is_uploaded_file($tmp))
 $allowedMimeToExt = [
     'image/jpeg' => 'jpg',
     'image/png' => 'png',
-    'image/webp' => 'webp'
 ];
 
 $finfo = new finfo(FILEINFO_MIME_TYPE);
