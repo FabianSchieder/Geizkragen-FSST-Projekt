@@ -60,7 +60,7 @@ if (!$mime || !isset($allowedMimeToExt[$mime]))
 
 $ext = $allowedMimeToExt[$mime];
 
-$targetDir = '/FSST/Website/assets/images/profilePictures';
+$targetDir = '/assets/images/profilePictures';
 if (!is_dir($targetDir))
 {
     @mkdir($targetDir, 0755, true);
