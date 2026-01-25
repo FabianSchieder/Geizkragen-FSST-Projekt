@@ -83,13 +83,22 @@
     line-height: 1.4;
 }
 
-.auth__alert{
+.auth__alert__error{
     margin: 12px 0 14px;
     color: #ffffff;
     background: var(--gh-danger);
     border-radius: 12px;
     padding: 10px 12px;
     box-shadow: 0 8px 18px rgba(217, 45, 32, 0.18);
+}
+
+.auth__alert__sucess{
+    margin: 12px 0 14px;
+    color: #ffffff;
+    background: #558346;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 8px 18px rgba(72, 142, 62, 0.18);
 }
 
 .auth__form{

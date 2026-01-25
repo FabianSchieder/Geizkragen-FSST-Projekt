@@ -53,6 +53,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         $pw2 = (string)$_POST['pw2'];
     }
 
+    $profilePicture = 'assets/images/profilePictures/default.png';
+
     $values['email'] = $email;
     $values['displayName'] = $displayName;
 
@@ -124,7 +126,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         $hash = password_hash($pw, PASSWORD_DEFAULT);
         $stmt = mysqli_prepare(
                 $conn,
-                'INSERT INTO users (email, passwordHash, displayName, isActive, createdAt) VALUES (?, ?, ?, 1, NOW())'
+                "INSERT INTO users (email, passwordHash, displayName, isActive, createdAt, profilePicture) VALUES (?, ?, ?, 1, NOW(), ?)"
         );
 
         if (!$stmt)
@@ -133,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         }
         else
         {
-            mysqli_stmt_bind_param($stmt, 'sss', $email, $hash, $displayName);
+            mysqli_stmt_bind_param($stmt, 'ssss', $email, $hash, $displayName, $profilePicture);
             $ok = mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
 

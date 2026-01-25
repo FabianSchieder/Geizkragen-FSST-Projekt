@@ -27,7 +27,7 @@ if (!$conn)
     die("Datenbankfehler");
 }
 
-$stmt = mysqli_prepare($conn, "SELECT userID, displayName, email FROM users WHERE userID = ? LIMIT 1");
+$stmt = mysqli_prepare($conn, "SELECT userID, displayName, email, profilePicture FROM users WHERE userID = ? LIMIT 1");
 if (!$stmt)
 {
     http_response_code(500);
@@ -68,10 +68,18 @@ include 'header.php';
         <section class="auth__grid" aria-label="Account Bereich">
             <div class="auth__card">
                 <header class="auth__header">
+                    <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>"
+                         alt="Profilbild"
+                         width="475">
+                </header>
+            </div>
+
+            <div class="auth__card">
+                <header class="auth__header">
                     <p class="auth__title">
                         Username: <?php echo htmlspecialchars($user['displayName'], ENT_QUOTES, 'UTF-8'); ?></p> <br>
                     <p class="auth__title">UserID: <?php echo (int)$user['userID']; ?></p> <br>
-                    <p class="auth__title">Email: <?php echo htmlspecialchars($user['email']); ?></p>
+                    <p class="auth__title">Email: <?php echo htmlspecialchars($user['email']); ?></p> <br>
                 </header>
             </div>
         </section>

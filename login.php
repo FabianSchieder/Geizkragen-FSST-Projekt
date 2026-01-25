@@ -117,12 +117,12 @@ include 'header.php';
             </header>
 
             <?php if ($loginInfo): ?>
-                <p class="auth__alert"
+                <p class="auth__alert__sucess"
                    role="status"><?php echo htmlspecialchars($loginInfo, ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
 
             <?php if ($loginError): ?>
-                <p class="auth__alert"
+                <p class="auth__alert__error"
                    role="alert"><?php echo htmlspecialchars($loginError, ENT_QUOTES, 'UTF-8'); ?></p>
             <?php endif; ?>
 
