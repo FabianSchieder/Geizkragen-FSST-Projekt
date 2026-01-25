@@ -52,7 +52,8 @@ body {
 }
 
 /* Optional: falls ihr <main> nutzt, wächst es im Flex-Layout */
-main {
+main
+{
     flex: 1 0 auto;
 }
 
