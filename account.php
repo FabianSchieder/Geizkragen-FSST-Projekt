@@ -62,27 +62,46 @@ if (!$user)
 include 'header.php';
 ?>
 
-    <link rel="stylesheet" href="assets/css/login.css">
+<link rel="stylesheet" href="assets/css/login.css">
 
-    <main class="auth" role="main">
-        <section class="auth__grid auth__card__side" aria-label="Account Bereich">
-                    <div class="auth__card auth__card__side__picture">
-                    <header class="auth__header">
-                        <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>"
-                             alt="Profilbild"
-                             width="120">
-                    </header>
+<main class="auth" role="main">
+    <section class="auth__grid auth__card__side" aria-label="Account Bereich">
+        <div class="auth__card auth__card__side__picture">
+            <header class="auth__header">
+                <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>"
+                     alt="Profilbild"
+                     width="120">
+            </header>
+        </div>
+
+        <div class="auth__card">
+            <header class="auth__header">
+                <p class="auth__title">Username: <?php echo htmlspecialchars($user['displayName'], ENT_QUOTES, 'UTF-8'); ?></p>
+                <p class="auth__title">UserID: <?php echo (int)$user['userID']; ?></p>
+                <p class="auth__title">Email: <?php echo htmlspecialchars($user['email']); ?></p>
+            </header>
+
+            <?php if (isset($_GET['upload']) && $_GET['upload'] === 'ok'): ?>
+                <p class="auth__alert__sucess" role="status">Upload erfolgreich.</p>
+            <?php endif; ?>
+
+            <?php if (isset($_GET['upload']) && $_GET['upload'] === 'err'): ?>
+                <p class="auth__alert__error" role="alert">Upload fehlgeschlagen. Bitte eine gültige Bilddatei auswählen.</p>
+            <?php endif; ?>
+
+            <form class="auth__form" action="upload.php" method="post" enctype="multipart/form-data">
+                <div class="auth__field">
+                    <label for="file">Profilbild auswählen</label>
+                    <input type="file" name="uploadFile" id="file" accept="image/*" required>
+                    <p class="auth__hint">Erlaubt: JPG/PNG/WebP. Maximalgröße je nach Server.</p>
                 </div>
 
-                <div class="auth__card">
-                    <header class="auth__header">
-                        <p class="auth__title">
-                            Username: <?php echo htmlspecialchars($user['displayName'], ENT_QUOTES, 'UTF-8'); ?></p> <br>
-                        <p class="auth__title">UserID: <?php echo (int)$user['userID']; ?></p> <br>
-                        <p class="auth__title">Email: <?php echo htmlspecialchars($user['email']); ?></p> <br>
-                    </header>
+                <div class="auth__actions">
+                    <button class="auth__submit" type="submit">Hochladen</button>
                 </div>
-        </section>
-    </main>
+            </form>
+        </div>
+    </section>
+</main>
 
 <?php include 'footer.php'; ?>
