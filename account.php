@@ -70,7 +70,7 @@ include 'header.php';
             <header class="auth__header">
                 <img src="<?php echo htmlspecialchars($user['profilePicture']); ?>"
                      alt="Profilbild"
-                     width="120">
+                     width="240">
             </header>
         </div>
 
