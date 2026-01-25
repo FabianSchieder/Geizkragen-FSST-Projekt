@@ -29,13 +29,11 @@ if (!isset($_FILES['uploadFile']) || !is_array($_FILES['uploadFile']))
 $file = $_FILES['uploadFile'];
 
 $fileError = isset($file['error']) ? (int)$file['error'] : UPLOAD_ERR_NO_FILE;
-if ($fileError !== UPLOAD_ERR_OK) {
-    echo "<pre>";
-    var_dump($_FILES['uploadFile']);
-    echo "</pre>";
+if ($fileError !== UPLOAD_ERR_OK)
+{
+    header('Location: account.php?upload=err');
     exit();
 }
-
 
 // Basic Validierung
 $tmp = isset($file['tmp_name']) ? (string)$file['tmp_name'] : '';
@@ -62,7 +60,7 @@ if (!$mime || !isset($allowedMimeToExt[$mime]))
 
 $ext = $allowedMimeToExt[$mime];
 
-$targetDir = __DIR__ . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'profilePictures';
+$targetDir = '/FSST/Website/assets/images/profilePictures';
 if (!is_dir($targetDir))
 {
     @mkdir($targetDir, 0755, true);
@@ -81,7 +79,7 @@ if (!move_uploaded_file($tmp, $targetPath))
 }
 
 // Pfad, der in HTML genutzt wird (relativ zur Webroot)
-$publicPath = 'assets/images/profilePictures/' . $filename;
+$publicPath = '/assets/images/profilePictures/' . $filename;
 
 $servername = "localhost";
 $port = 3306;
