@@ -1,7 +1,7 @@
 <?php include 'header.php'; ?>
 
 <body>
-    <p>Impressum</p>
+    <p>Impressum 123</p>
 </body>
 
 <?php include 'footer.php'; ?>
