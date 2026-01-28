@@ -12,29 +12,29 @@
         <ul class="home-nav__list">
 
             <li class="home-nav__item">
-                <button type="categorybutton">IPhone</button>
+                <a href="?category=iphone" class="cat-btn">iPhone</a>
             </li>
 
             <li class="home-nav__item">
-                <button type="categorybutton">IPad</button>
+                <a href="?category=ipad" class="cat-btn">iPad</a>
             </li>
 
             <li class="home-nav__item">
-                <button type="categorybutton">MacBook</button>
+                <a href="?category=macbook" class="cat-btn">MacBook</a>
             </li>
 
             <li class="home-nav__item">
-                <button type="categorybutton">AirPods</button>
+                <a href="?category=airpods" class="cat-btn">AirPods</a>
             </li>
 
             <li class="home-nav__item">
-                <button type="categorybutton">Watch</button>
+                <a href="?category=watch" class="cat-btn">Watch</a>
             </li>
+
+            <li class="home-nav__item">
+                <a href="?category=others" class="cat-btn">Others</a>
+            </li>
+
         </ul>
     </div>
 </nav>
-
-
-
-
-<?php echo "Test123" ?>

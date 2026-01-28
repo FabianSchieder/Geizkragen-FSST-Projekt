@@ -3,7 +3,7 @@
     display: flex;
     align-items: center;
     background-color: #2d3b50;
-    padding: 1px 0; /* nur minimal größer als Buttons */
+    padding: 1px 0;
 }
 
 /* Inner zentriert */
@@ -15,7 +15,7 @@
     align-items: center;
 }
 
-/* List: 5 gleich große Bereiche */
+/* List */
 .home-nav__list {
     width: 100%;
     display: flex;
@@ -24,7 +24,7 @@
     padding: 0;
 }
 
-/* LI nur als Container – KEINE Höhe hier */
+/* LI nur als Container */
 .home-nav__list li {
     flex: 1;
     position: relative;
@@ -36,36 +36,38 @@
 
 .home-nav__list li button[type="categorybutton"] {
     width: 100%;
-    padding: 8px 0;          /* <-- HIER steuerst du die Höhe */
+    padding: 8px 0;
 
-    background-color: #2d3b50;
+    background-color: rgba(255,255,255,0.08);
     color: #ffffff;
-    font-weight: bold;
+    font-weight: 600;
     font-size: 0.9rem;
 
     border: none;
+    border-radius: 0; /* 🔥 ECKIG */
     cursor: pointer;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease;
 }
 
 /* Hover */
 .home-nav__list li button[type="categorybutton"]:hover {
-    background-color: #3b4f6b;
+    background-color: rgba(255,255,255,0.18);
 }
 
 /* Active */
 .home-nav__list li button[type="categorybutton"]:active {
-    background-color: #1f2a3a;
+    background-color: rgba(255,255,255,0.28);
 }
 
-/* Fokus sichtbar aber clean */
+/* Fokus */
 .home-nav__list li button[type="categorybutton"]:focus-visible {
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6);
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
 }
 
 /* Trennstriche */
@@ -73,8 +75,29 @@
     content: "";
     position: absolute;
     right: 0;
-    top: 0%;
+    top: 0;
     height: 100%;
     width: 2px;
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255,255,255,0.3);
+}
+
+/* =============================== */
+/* OPTIONAL: FALLS .cat-btn VERWENDET */
+/* =============================== */
+
+.cat-btn {
+    display: block;
+    padding: 8px 0;
+    text-align: center;
+
+    border-radius: 0; /* 🔥 ECKIG */
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+
+    background: rgba(255,255,255,0.08);
+}
+
+.cat-btn.active {
+    background: rgba(255,255,255,0.25);
 }

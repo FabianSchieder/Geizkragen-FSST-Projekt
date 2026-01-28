@@ -7,4 +7,6 @@ error_reporting(E_ALL);
 
 <?php include 'catbar.php'; ?>
 
+<?php include 'compcards.php'; ?>
+
 <?php include 'footer.php'; ?>
