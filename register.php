@@ -7,6 +7,8 @@ error_reporting(E_ALL);
 
 session_start();
 
+require_once __DIR__ . '/lib/strings.php';
+
 // 1) DB-Verbindung (einmal)
 $servername = "localhost";
 $port = 3306;
@@ -64,12 +66,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST')
         $errors[] = 'Bitte eine gültige E-Mail-Adresse eingeben.';
     }
 
-    if ($displayName === '' || mb_strlen($displayName) < 3 || mb_strlen($displayName) > 50)
+    if ($displayName === '' || str_length($displayName) < 3 || str_length($displayName) > 50)
     {
         $errors[] = 'Bitte einen Benutzernamen mit 3–50 Zeichen eingeben.';
     }
 
-    if ($pw === '' || mb_strlen($pw) < 8)
+    if ($pw === '' || str_length($pw) < 8)
     {
         $errors[] = 'Bitte ein Passwort mit mindestens 8 Zeichen wählen.';
     }
