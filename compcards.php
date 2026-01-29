@@ -37,6 +37,8 @@ $categories = [
 ?>
 
 
+
+
 <?php foreach ($categories as $key => $cat): ?>
 
     <?php if ($activeCategory === 'all' || $activeCategory === $key): ?>
