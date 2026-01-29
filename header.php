@@ -11,6 +11,7 @@
 
     <title>Geizkragen</title>
 </head>
+<body>
 
 <!--==================== HEADER ====================-->
 <header class="header" id="header">
