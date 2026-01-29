@@ -14,7 +14,7 @@
 /* =============================== */
 
 .product-card {
-    background-color: #ffffff;
+    background-color: #2d3b50;
     border-radius: 18px;
     overflow: hidden;
 
@@ -51,13 +51,13 @@
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.4rem;
-    color: #1d1d1f; /* Apple Schwarz */
+    color: #ffffff; /* Apple Schwarz */
 }
 
 /* Beschreibung */
 .product-card__content p {
     font-size: 0.85rem;
-    color: #6e6e73;
+    color: #ffffff;
     margin-bottom: 0.75rem;
 }
 

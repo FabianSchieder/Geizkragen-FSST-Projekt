@@ -31,73 +31,68 @@
 }
 
 /* =============================== */
-/* HOME CATEGORY BUTTON            */
+/* HOME CATEGORY LINKS             */
 /* =============================== */
 
-.home-nav__list li button[type="categorybutton"] {
+.home-nav__list li a {
     width: 100%;
     padding: 8px 0;
 
-    background-color: rgba(255,255,255,0.08);
+    background-color: rgb(45, 59, 80);
     color: #ffffff;
     font-weight: 600;
     font-size: 0.9rem;
 
-    border: none;
-    border-radius: 0; /* 🔥 ECKIG */
+    text-decoration: none;
     cursor: pointer;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
+    border-radius: 0; /* 🔥 eckig */
     transition: background-color 0.2s ease;
 }
 
 /* Hover */
-.home-nav__list li button[type="categorybutton"]:hover {
+.home-nav__list li a:hover {
     background-color: rgba(255,255,255,0.18);
 }
 
-/* Active */
-.home-nav__list li button[type="categorybutton"]:active {
+/* Active (Mausklick) */
+.home-nav__list li a:active {
     background-color: rgba(255,255,255,0.28);
 }
 
-/* Fokus */
-.home-nav__list li button[type="categorybutton"]:focus-visible {
+/* Fokus (Tastatur) */
+.home-nav__list li a:focus-visible {
     outline: none;
     box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
 }
 
-/* Trennstriche */
+/* Aktive Kategorie (per PHP) */
+.home-nav__list li a.active {
+    background-color: rgba(255,255,255,0.25);
+}
+
+/* =============================== */
+/* TRENNSTRICHE ZWISCHEN KATEGORIEN */
+/* =============================== */
+
+.home-nav__list li {
+    position: relative;
+}
+
+/* Trennstrich rechts – außer beim letzten */
 .home-nav__list li:not(:last-child)::after {
     content: "";
     position: absolute;
     right: 0;
     top: 0;
+
     height: 100%;
     width: 2px;
     background-color: rgba(255,255,255,0.3);
 }
 
-/* =============================== */
-/* OPTIONAL: FALLS .cat-btn VERWENDET */
-/* =============================== */
 
-.cat-btn {
-    display: block;
-    padding: 8px 0;
-    text-align: center;
-
-    border-radius: 0; /* 🔥 ECKIG */
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-
-    background: rgba(255,255,255,0.08);
-}
-
-.cat-btn.active {
-    background: rgba(255,255,255,0.25);
-}

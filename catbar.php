@@ -12,27 +12,27 @@
         <ul class="home-nav__list">
 
             <li class="home-nav__item">
-                <a href='index.php?category=iphone'">iPhone</a>
+                <a href='index.php?category=iphone'>iPhone</a>
             </li>
 
             <li class="home-nav__item">
-                <button onclick="location.href='index.php?category=ipad'">iPad</button>
+                <a href='index.php?category=ipad'>iPad</a>
             </li>
 
             <li class="home-nav__item">
-                <button onclick="location.href='index.php?category=macbook'">MacBook</button>
+                <a href='index.php?category=macbook'>MacBook</a>
             </li>
 
             <li class="home-nav__item">
-                <button onclick="location.href='index.php?category=airpods'">AirPods</button>
+                <a href='index.php?category=airpods'>AirPods</a>
             </li>
 
             <li class="home-nav__item">
-                <button onclick="location.href='index.php?category=watch'">Watch</button>
+                <a href='index.php?category=watch'>Watch</a>
             </li>
 
             <li class="home-nav__item">
-                <button onclick="location.href='index.php?category=accessories'">Accessories</button>
+                <a href='index.php?category=accessories'>Accessories</a>
             </li>
 
         </ul>
