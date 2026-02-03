@@ -62,7 +62,8 @@ $categories = [
 
                 <div class="product-scroll">
                     <?php while ($product = $result->fetch_assoc()): ?>
-                        <div class="product-card">
+                        <?php $productId = (int)$product['productID']; ?>
+                        <a class="product-card" href="productpage.php?id=<?= $productId ?>">
                             <img
                                     src="<?= isset($product['imagePath']) ? $product['imagePath'] : 'assets/images/placeholder.png' ?>"
                                     alt="<?= htmlspecialchars($product['model']) ?>">
@@ -71,7 +72,7 @@ $categories = [
                                 <h3><?= htmlspecialchars($product['model']) ?></h3>
                                 <p><?= htmlspecialchars($product['description']) ?></p>
                             </div>
-                        </div>
+                        </a>
                     <?php endwhile; ?>
                 </div>
             </section>
