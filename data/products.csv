@@ -1,0 +1,4 @@
+model;categoryID;brandID;description;imagePath;ean
+"iPhone 15 Pro";20;1;"Aktuelles Pro-Modell";assets/images/products/1001.png;0000000000000
+"MacBook Air M3";22;1;"Leichtes Notebook";assets/images/products/1101.png;0000000000000
+"iPad Pro 11";21;1;"Tablet 11 Zoll";assets/images/products/1201.png;0000000000000

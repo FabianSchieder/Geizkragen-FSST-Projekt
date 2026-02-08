@@ -89,6 +89,64 @@ include 'header.php';
                 <p class="auth__alert__error" role="alert">Upload fehlgeschlagen. Bitte eine gültige Bilddatei auswählen.</p>
             <?php endif; ?>
 
+            <?php if (isset($_GET['import']) && $_GET['import'] === 'ok'): ?>
+                <p class="auth__alert__sucess" role="status">
+                    Import erfolgreich. Importiert: <?php echo isset($_GET['imported']) ? (int)$_GET['imported'] : 0; ?>,
+                    übersprungen: <?php echo isset($_GET['skipped']) ? (int)$_GET['skipped'] : 0; ?>.
+                </p>
+            <?php endif; ?>
+
+            <?php if (isset($_GET['import']) && $_GET['import'] === 'err'): ?>
+                <p class="auth__alert__error" role="alert">
+                    Import fehlgeschlagen. Bitte Produktname pruefen.
+                </p>
+            <?php endif; ?>
+
+            <form class="auth__form" action="import_products.php" method="post">
+                <input type="hidden" name="action" value="search">
+                <div class="auth__field">
+                    <label for="product_name">Apple-Produktname</label>
+                    <input type="text" id="product_name" name="product_name" required>
+                    <p class="auth__hint">Beispiel: iPhone 12</p>
+                </div>
+
+                <div class="auth__actions">
+                    <button class="auth__submit" type="submit">Suchen</button>
+                </div>
+            </form>
+
+            <?php if (isset($_SESSION['product_candidates']) && is_array($_SESSION['product_candidates']) && $_SESSION['product_candidates']): ?>
+                <form class="auth__form" action="import_products.php" method="post">
+                    <input type="hidden" name="action" value="choose">
+                    <p class="auth__hint">Bitte ein Produkt auswaehlen:</p>
+                    <?php foreach ($_SESSION['product_candidates'] as $candidate): ?>
+                        <label class="auth__field">
+                            <input type="radio" name="selected_product_id"
+                                   value="<?php echo htmlspecialchars((string)$candidate['id'], ENT_QUOTES, 'UTF-8'); ?>" required>
+                            <?php if (!empty($candidate['thumbnail'])): ?>
+                                <img src="<?php echo htmlspecialchars($candidate['thumbnail'], ENT_QUOTES, 'UTF-8'); ?>"
+                                     alt="<?php echo htmlspecialchars($candidate['title'], ENT_QUOTES, 'UTF-8'); ?>"
+                                     width="80" height="80">
+                            <?php endif; ?>
+                            <strong><?php echo htmlspecialchars($candidate['title'], ENT_QUOTES, 'UTF-8'); ?></strong>
+                            <?php if (!empty($candidate['description'])): ?>
+                                <div class="auth__hint"><?php echo htmlspecialchars($candidate['description'], ENT_QUOTES, 'UTF-8'); ?></div>
+                            <?php endif; ?>
+                            <?php if (isset($candidate['price'])): ?>
+                                <div class="auth__hint">Preis: <?php echo htmlspecialchars((string)$candidate['price'], ENT_QUOTES, 'UTF-8'); ?></div>
+                            <?php endif; ?>
+                            <?php if (isset($candidate['stock'])): ?>
+                                <div class="auth__hint">Lager: <?php echo htmlspecialchars((string)$candidate['stock'], ENT_QUOTES, 'UTF-8'); ?></div>
+                            <?php endif; ?>
+                        </label>
+                    <?php endforeach; ?>
+
+                    <div class="auth__actions">
+                        <button class="auth__submit" type="submit">Auswaehlen & Importieren</button>
+                    </div>
+                </form>
+            <?php endif; ?>
+
             <form class="auth__form" action="upload.php" method="post" enctype="multipart/form-data">
                 <div class="auth__field">
                     <label for="file">Profilbild auswählen</label>
