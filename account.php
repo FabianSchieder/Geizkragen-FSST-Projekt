@@ -96,7 +96,7 @@ include 'header.php';
                 <div class="auth__field">
                     <label for="file">Profilbild auswählen</label>
                     <input type="file" name="uploadFile" id="file" accept="image/*" required>
-                    <p class="auth__hint">Erlaubt: JPG/PNG. max. 20MB.</p>
+                    <p class="auth__tip">Erlaubt: JPG/PNG. max. 20MB.</p>
                 </div>
 
                 <div class="auth__actions">
