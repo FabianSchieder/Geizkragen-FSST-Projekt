@@ -88,6 +88,9 @@ include 'header.php';
             <?php if (isset($_GET['upload']) && $_GET['upload'] === 'err'): ?>
                 <p class="auth__alert__error" role="alert">Upload fehlgeschlagen. Bitte eine gültige Bilddatei auswählen.</p>
             <?php endif; ?>
+        </div>
+
+        <div class="auth__card">
 
             <form class="auth__form" action="upload.php" method="post" enctype="multipart/form-data">
                 <div class="auth__field">
@@ -99,6 +102,13 @@ include 'header.php';
                 <div class="auth__actions">
                     <button class="auth__submit" type="submit">Hochladen</button>
                 </div>
+            </form>
+        </div>
+        <div class="auth__card">
+            <form>
+                <a href="productAdder.php" class="auth__actions"> <br>
+                <button class="auth__submit" type="button"">Produkt hinzufügen</button>
+                </a>
             </form>
         </div>
     </section>
