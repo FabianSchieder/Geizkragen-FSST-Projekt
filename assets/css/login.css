@@ -157,6 +157,10 @@
     margin-top: 12px;
 }
 
+.auth__search {
+    margin-top: 1px;
+}
+
 .auth__field label {
     display: block;
     margin: 0 0 6px;

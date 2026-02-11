@@ -91,6 +91,9 @@ main
     display: flex;
     align-items: center;
     background: var(--bg-header);
+
+    /* Suchfeld kann damit exakt zur Header-Mitte positioniert werden */
+    position: relative;
 }
 
 /* Logo wirklich ganz links (ohne Tricks) */
@@ -226,6 +229,50 @@ main
         position: absolute;
         top: 1.2rem;
         right: 1.2rem;
+    }
+}
+
+/* ==========================================================
+   NAVBAR: ZENTRIERTE SUCHE
+   ========================================================== */
+.nav__searchForm {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* verhindert, dass das Eingabefeld auf Desktop zu breit wird */
+    width: min(520px, calc(100% - 520px));
+    z-index: 1;
+}
+
+/* Login-Styles (assets/css/login.css) sollen im Header keine vertikalen Abstände reinbringen */
+.nav__searchForm.auth__form,
+.nav__searchForm .auth__field,
+.nav__searchForm.auth__search {
+    margin-top: 0;
+}
+
+.nav__searchField {
+    width: 100%;
+    margin-top: 0;
+}
+
+.nav__searchInput {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+}
+
+@media (max-width: 900px) {
+    /* Auf Mobile würde das fix zentrierte Feld dem Burger-Menü in die Quere kommen */
+    .nav__searchForm {
+        display: none;
     }
 }
 

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="assets/css/login.css">
 
     <link rel="icon" href="assets/images/favicon.ico" sizes="any">
 
@@ -13,12 +14,17 @@
 </head>
 <body>
 
-<!--==================== HEADER ====================-->
 <header class="header" id="header">
     <nav class="nav" aria-label="Hauptnavigation">
         <a class="nav__logoLink" href="index.php">
             <img class="nav__logo" src="/assets/images/logoText.png" alt="Geizhals" width="150">
         </a>
+
+        <form class="nav__searchForm auth__form auth__search" action="login.php" method="POST" autocomplete="off">
+            <div class="nav__searchField auth__field">
+                <input class="nav__searchInput" type="text" id="search" name="Suche" inputmode="text" required>
+            </div>
+        </form>
 
         <div class="nav__inner container">
             <div class="nav__menu" id="nav-menu">
