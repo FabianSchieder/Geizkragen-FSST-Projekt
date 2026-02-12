@@ -289,6 +289,16 @@
     color: var(--gh-text);
 }
 
+.auth__submit {
+    transition: 0.2s ease;
+}
+
+.auth__submit:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+
 @media (max-width: 900px) {
     .auth__grid {
         grid-template-columns: 1fr;

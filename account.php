@@ -104,12 +104,20 @@ include 'header.php';
                 </div>
             </form>
         </div>
+
         <div class="auth__card">
             <form>
                 <a href="productAdder.php" class="auth__actions"> <br>
                 <button class="auth__submit" type="button"">Produkt hinzufügen</button>
                 </a>
             </form>
+
+            <form action="logout.php" method="post" class="auth__actions" style="margin-top: 20px;">
+                <button class="auth__submit" type="submit" style="background:#dc2626;">
+                    Abmelden
+                </button>
+            </form>
+
         </div>
     </section>
 </main>
