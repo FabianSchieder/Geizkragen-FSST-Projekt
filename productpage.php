@@ -42,7 +42,10 @@ $productId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
         a.dataType,
         pa.valueString,
         pa.valueNumber,
-        pa.valueBool
+        pa.valueBool,
+        p.model,
+        p.description,
+        p.imagePath
     FROM products p
 
     INNER JOIN categoryAttributes ca
@@ -68,18 +71,45 @@ $productId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
     $product = $result->fetch_assoc();
     ?>
 
-    <?php
-    while ($row = $result->fetch_assoc()) {
-    echo "<p><strong>{$row['name']}:</strong> ";
+    <div class="product-wrapper">
+        <!-- LINKER BEREICH – BILD -->
+        <div class="product-left">
+            <div class="product-image-box">
+                <img
+                        src="<?= isset($product['imagePath']) ? $product['imagePath'] : 'assets/images/placeholder.png' ?>"
+                        alt="<?= htmlspecialchars($product['model'] ?? 'Produktbild') ?>">
+            </div>
+        </div>
 
-        if (!empty($row['valueString'])) echo $row['valueString'];
-        if (!empty($row['valueNumber'])) echo $row['valueNumber'] . " " . $row['unit'];
-        if (!is_null($row['valueBool'])) echo $row['valueBool'] ? "Ja" : "Nein";
+        <!-- RECHTER BEREICH – DETAILS -->
+        <div class="product-right">
 
-        echo "</p>";
-    }
+            <h1 class="product-title">
+                <?= htmlspecialchars($product['model'] ?? 'Produkt') ?>
+            </h1>
 
-    ?>
+            <div class="product-specs">
+
+                <div class="product-desc">
+                    <?= htmlspecialchars($product['description']) ?>
+                </div>
+
+
+                <?php
+                while ($row = $result->fetch_assoc()) {
+
+                    echo "<p><strong>{$row['name']}:</strong> ";
+
+                        if (!empty($row['valueString'])) echo $row['valueString'];
+                        if (!empty($row['valueNumber'])) echo $row['valueNumber'] . " " . $row['unit'];
+                        if (!is_null($row['valueBool'])) echo $row['valueBool'] ? "Ja" : "Nein";
+
+                        echo "</p>";
+                    }
+                    ?>
+            </div>
+        </div>
+    </div>
 
 
     <?php $stmt->close(); ?>
@@ -91,7 +121,7 @@ $productId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="assets/css/compcard.css">
+    <link rel="stylesheet" href="assets/css/productpage.css">
 </head>
 
 <?php include 'footer.php'; ?>
